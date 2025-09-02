@@ -1,0 +1,76 @@
+/* Estilos generales para el formulario de registro exitoso */
+.formulario-recuperacion {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #f0f0f0;
+}
+
+/* Estilo para el formulario */
+.formulario-recuperacion .formulario-registro {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    max-width: 400px;
+    width: 100%;
+    font-family: 'Roboto', sans-serif;
+}
+
+/* Título del formulario */
+.formulario-recuperacion h2 {
+    font-size: 28px;
+    color: #003366;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Estilos para el mensaje de confirmación */
+.mensaje-confirmacion {
+    background-color: #e6f7ff;
+    padding: 15px;
+    border-radius: 8px;
+    color: #005dbb;
+    text-align: center;
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+/* Estilo para los botones */
+.campo button {
+    width: 100%;
+    padding: 12px;
+    background-color: #003366;
+    color: white;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-bottom: 10px;
+}
+
+/* Efecto hover en el botón */
+.campo button:hover {
+    background-color: #001c3c;
+    transform: scale(1.05);
+    transition: transform 0.2s ease-in-out;
+}
+
+/* Estilo para el botón de reenviar enlace */
+.reenviar-email button {
+    background-color: #003366;
+}
+
+.reenviar-email button:hover {
+    background-color: #001c3c;
+}
+
+/* Estilo para el botón de iniciar sesión */
+.iniciar-sesion button {
+    background-color: #ccc;
+}
+
+.iniciar-sesion button:hover {
+    background-color: #999;
+}

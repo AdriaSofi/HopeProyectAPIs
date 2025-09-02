@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Hope Project - Crear publicación</title>
+        <link rel="stylesheet" href="css/register.css">
+        <link rel="stylesheet" href="css/crear-publicacion.css">
+        <link rel="shortcut icon" href="img/paz.jpg" type="image/x-icon">
+    </head>
+    <body>
+        <div class="menu-lateral">
+            <div class="logo">
+                <a href="index.html"><img src="img/paz.jpg" alt="Hope Project Logo"></a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="perfil.html" class="icono">
+                        <img src="img/foto-perfil.jpg" alt="Perfil" class="foto-perfil">
+                    </a></li>
+                    <li><a href="foros.html" class="icono">
+                        <img style="width:40px; height: 40px" class="img-menu" src="img/foros.png" alt="Foros" title="Foros">
+                    </a></li>
+                    <li><a href="chats.html" class="icono">
+                        <img class="img-menu" src="img/chats.png" alt="Chats" title="Chats">
+                    </a></li> 
+                    <li><a href="reuniones.html" class="icono">
+                        <img class="img-menu" src="img/reunion.png" alt="Reuniones virtuales" title="Reuniones virtuales">
+                    </a></li> 
+                    <li><a href="ajustes.html" class="icono">
+                        <img class="img-menu" src="img/ajustes.png" alt="Ajustes" title="Ajustes">
+                    </a></li>
+                    <li><a href="informacion.html" class="icono">
+                        <img class="img-menu" src="img/información.png" alt="Acerca de" title="Acerca de">
+                    </a></li>
+                    <li><a href="home.html" class="icono">
+                        <img class="img-menu" src="img/salir.png" alt="Cerrar sesión" title="Cerrar sesión">
+                    </a></li> 
+                </ul>
+            </nav>
+        </div>
+
+        <main class="contenido-principal">
+            <form class="formulario-registro">
+                <h2>Crear Publicación</h2>
+        
+                <fieldset class="fieldset-section">
+                    <legend>Contenido</legend>
+        
+                    <div class="campo">
+                        <label for="titulo">Título de la publicación:</label>
+                        <input type="text" id="titulo" name="titulo" placeholder="Ej. Un mensaje de esperanza" required>
+                    </div>
+        
+                    <div class="campo">
+                        <label for="contenido">Contenido:</label>
+                        <textarea id="contenido" name="contenido" placeholder="Escribe lo que Dios ha puesto en tu corazón..." required></textarea>
+                    </div>
+        
+                    <div class="campo">
+                        <label for="archivos">Adjuntar Archivos (máx. 5):</label>
+                        <input type="file" id="archivos" name="archivos[]" accept="image/*,video/*,.pdf,.doc,.docx" multiple>
+                    </div>
+                </fieldset>
+        
+                <fieldset class="fieldset-section">
+                    <legend>Opciones de Publicación</legend>
+        
+                    <div class="campo">
+                        <label for="categoria">Categoría:</label>
+                        <select id="categoria" name="categoria" required>
+                            <option value="">Selecciona una categoría</option>
+                            <option value="oracion">Categoría 1</option>
+                            <option value="testimonio">Categoría 2</option>
+                            <option value="reflexion">Categoria 3</option>
+                            <option value="alabanza">Categoría 4</option>
+                        </select>
+                    </div>
+        
+                    <div class="campo">
+                        <label for="foro">Foro:</label>
+                        <select id="foro" name="foro" required>
+                            <option value="">Selecciona un foro</option>
+                            <option value="">Nombre de un foro</option>
+                            <option value="">Nombre de otro foro</option>
+                            <option value="">Nombre de otro foro</option>
+                            <option value="">Nombre de otro foro</option>
+                        </select>
+                    </div>
+        
+                    <div class="campo">
+                        <label for="visibilidad">Visibilidad:</label>
+                        <select id="visibilidad" name="visibilidad" required>
+                            <option value="publico">Público</option>
+                            <option value="amigos">Solo amigos</option>
+                        </select>
+                    </div>
+        
+                    <div class="campo">
+                        <label for="programar">Programar Publicación:</label>
+                        <input type="datetime-local" id="programar" name="programar">
+                    </div>
+                </fieldset>
+        
+                <div class="campo">
+                    <button type="submit">Publicar</button>
+                </div>
+        
+            </form>
+        </main>
+
+        <script src="../js/crear-publicacion.js"></script>
+    </body>
+</html>

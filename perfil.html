@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="img/paz.jpg">
+    <link rel="stylesheet" href="css/perfil.css">
+    <title>Perfil - Hope Project</title>
+</head>
+<body>
+    <div class="menu-lateral">
+        <div class="logo">
+            <a href="index.html"><img src="img/paz.jpg" alt="Hope Project Logo"></a>
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="perfil.html" class="icono">
+                    <img src="img/foto-perfil.jpg" alt="Perfil" class="foto-perfil">
+                </a></li>
+                <li><a href="foros.html" class="icono">
+                    <img style="width:40px; height: 40px" class="img-menu" src="img/foros.png" alt="Foros" title="Foros">
+                </a></li>
+                <li><a href="chats.html" class="icono">
+                    <img class="img-menu" src="img/chats.png" alt="Chats" title="Chats">
+                </a></li> 
+                <li><a href="reuniones.html" class="icono">
+                    <img class="img-menu" src="img/reunion.png" alt="Reuniones virtuales" title="Reuniones virtuales">
+                </a></li> 
+                <li><a href="ajustes.html" class="icono">
+                    <img class="img-menu" src="img/ajustes.png" alt="Ajustes" title="Ajustes">
+                </a></li>
+                <li><a href="informacion.html" class="icono">
+                    <img class="img-menu" src="img/información.png" alt="Acerca de" title="Acerca de">
+                </a></li>
+                <li><a href="home.html" class="icono">
+                    <img class="img-menu" src="img/salir.png" alt="Cerrar sesión" title="Cerrar sesión">
+                </a></li> 
+            </ul>
+        </nav>
+    </div>
+
+    <main class="contenido-principal">
+        <div class="profile-box">
+            <div class="profile-header">
+                <div class="profile-info">
+                    <a class="avatar" href="img/foto-perfil.jpg" target="_blank" title="Clic para ver imagen completa"></a>
+                    <div class="profile-text">
+                        <h2 id="nombre-completo">Nombre completo</h2>
+                        <div class="username" id="username">@nombredeusuario</div>
+                        <div class="stats">Seguidores: 0 &nbsp;&nbsp; Siguiendo: 0 &nbsp;&nbsp; Amigos: 0</div>
+                    </div>
+                </div>
+                <a class="edit-icon" href="editar-perfil.html"><img src="img/editar.png" alt="Editar"></a>
+            </div>
+            <p class="bio" id="bio">Este es un ejemplo de biografía que podría redactar el usuario para presentar información sobre sí mismo.</p>
+        </div>
+
+        <div class="tabs">
+            <div class="tab active" data-tab="publicaciones">Publicaciones</div>
+            <div class="tab" data-tab="archivos">Archivos</div>
+            <div class="tab" data-tab="publicar"><a href="crear-publicacion.html"></a>Publicar</div>
+        </div>
+
+        <div class="tab-content" id="contenido-publicaciones">
+            Aquí saldrán las publicaciones que hayan sido realizadas por el usuario.
+        </div>
+
+        <div class="tab-content" id="contenido-archivos" style="display: none;">
+            Aquí saldrán los archivos que el usuario haya subido.
+        </div>
+
+        <div class="tab-content" id="contenido-publicar" style="display: none;">
+            <div class="crear">
+                <textarea placeholder="Comparte lo que Dios ha puesto en tu corazón hoy..."></textarea>
+                <a id="opt-av" href="crear-publicacion.html">Opciones avanzadas</a><br>
+                <button>Publicar</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", async () => {
+            const usuarioGuardado = JSON.parse(localStorage.getItem("usuario"));
+
+            if (!usuarioGuardado) {
+                // Si no hay sesión, redirigir al login
+                window.location.href = "log-in.html";
+                return;
+            }
+
+            try {
+                const res = await fetch(`http://localhost:3000/api/perfil/${usuarioGuardado.usuario}`);
+                const data = await res.json();
+
+                if (res.ok) {
+                    // Mostrar la info en los lugares correctos
+                    document.getElementById("nombre-completo").textContent = `${data.nombre} ${data.apellidos}`;
+                    document.getElementById("username").textContent = `@${data.usuario}`;
+                    document.getElementById("bio").textContent = data.biografia || "Este usuario aún no tiene biografía.";
+                } else {
+                    alert(data.error);
+                }
+            } catch (err) {
+                console.error(err);
+                alert("Error al obtener perfil");
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+/* Estilos generales */
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f0f0f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    text-align: center;
+    background-color: #fff;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Estilos para el encabezado */
+.header {
+    margin-bottom: 30px;
+}
+
+.logo {
+    width: 100px; /* Ajusta el tamaño del logo según lo necesites */
+    height: auto;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-size: 36px;
+    color: #003366;
+}
+
+/* Estilos para los botones */
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.btn {
+    background-color: #003366;
+    color: white;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 18px;
+    display: inline-block;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.btn:hover {
+    background-color: #001c3c;
+    transform: scale(1.05); /* Efecto de escala en el hover */
+}

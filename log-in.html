@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión</title>
+    <link rel="shortcut icon" href="img/paz.jpg">
+    <link rel="stylesheet" href="css/log-in.css">
+</head>
+<body>
+    <section class="formulario-inicio-sesion">
+        <div class="formulario-registro">
+            <h2>Iniciar Sesión</h2>
+    
+            <form action="#" method="POST">
+                <!-- Campo para correo o nombre de usuario -->
+                <div class="campo">
+                    <label for="usuario">Correo o Nombre de Usuario</label>
+                    <input type="text" id="emailOrUser" name="emailOrUuser" required>
+                </div>
+    
+                <!-- Campo para contraseña -->
+                <div class="campo">
+                    <label for="password">Contraseña</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+    
+                <!-- Botón para iniciar sesión -->
+                <div class="campo">
+                    <button type="submit">Iniciar Sesión</button>
+                </div>                               
+    
+                <!-- Enlace para recuperar la contraseña -->
+                <div class="campo">
+                    <p><a href="forgot-password.html">¿Olvidaste tu contraseña?</a></p>
+                </div>
+    
+                <!-- Enlace para redirigir al formulario de registro -->
+                <div class="campo">
+                    <p>¿No tienes cuenta? <a href="register.html">Regístrate</a></p>
+                </div>
+            </form>
+        </div>
+    </section>    
+
+<script type="text/javascript" src="js/log-in.js"></script>
+</body>
+</html>
